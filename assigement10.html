@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="what-is-for-dinner" content="width=device-width, initial-scale=1.0">
+    <title>manager ts lemon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Days+One&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="style10.css">
+</head>
+
+<body>
+    <div class="d-flex flex-column" id="app" style="min-height: 100vh;">
+        <header class="headder text-white top-0 position-sticky">
+            <div class="py-3 px-4 d-flex justify-content-between align-items-center mx-auto" style="max-width: 80rem;">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="fa-solid fa-table-columns fs-4"></i>
+                    <h1 class="fw-bold fs-4 m-0">Kanban</h1>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button class="head-btn rounded-2 d-flex justify-content-center align-items-center"
+                        id="add-task-btn" title="creat task">
+                        <i class="fa-solid fa-plus text-white"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+        <div class="model p-4 position-fixed d-none align-items-center justify-content-center ">
+            <div class="model-content bg-white rounded-4 overflow-y-auto w-100" id="task-model">
+                <div class="d-flex align-items-center justify-content-between p-4 " style="border: 1px solid #e2e8f0;">
+                    <h2 class="text-black fw-semibold fs-6 gap-2 align-items-center d-flex" id="model-title">Create New
+                        Task</h2>
+                    <button id="close-model-btn" class="rounded-2 justify-content-center align-items-center d-flex">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <form class="p-4" id="task-form">
+                    <div class="mb-3">
+                        <label for="task-title"
+                            class="d-flex fw-medium fs-6 gap-2 mb-2 align-items-center text-secondary">
+                            <i class="fa-solid fa-heading"></i>
+                            Task Title
+                            <span class="text-danger">*</span>
+                        </label>
+                        <input type="text" id="task-title" name="title" placeholder="what needs to be done?"
+                            autocomplete="off" class="w-100 px-4 py-2 rounded-2 input">
+                        <p class="text-danger fs-6 mt-1 d-none" id="title-error">Title must be at least 3 characters</p>
+                    </div>
+                    <div class="mb-3 d-grid gap-3" style="grid-template-columns: repeat(2, minmax(0,1fr));">
+                        <div>
+                            <label for="task-priority"
+                                class="d-flex fw-medium fs-6 gap-2 mb-2 align-items-center text-secondary">
+                                <i class="fa-solid fa-flag"></i>
+                                priority
+                            </label>
+                            <select name="priority" id="task-priority" class="w-100 px-4 py-2 rounded-2 input"
+                                style="cursor: pointer;">
+                                <option value="low">Low</option>
+                                <option value="medium" selected="">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="task-due-date"
+                                class="d-flex fw-medium fs-6 gap-2 mb-2 align-items-center text-secondary">
+                                <i class="fa-solid fa-calendar"></i>
+                                Due Date
+                            </label>
+                            <input type="date" id="task-due-date" name="dueDate"
+                                class="w-100 px-4 py-2 rounded-2 input">
+                            <p class="text-danger fs-6 mt-1 d-none" id="date-error">Due date cannot be in the past</p>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="task-description"
+                            class="d-flex fw-medium fs-6 gap-2 mb-2 align-items-center text-secondary">
+                            <i class="fa-solid fa-align-left"></i>
+                            Description
+                        </label>
+                        <textarea id="task-description" name="description"
+                            placeholder="Add more details about this task..." rows="3" maxlength="500"
+                            class="w-100 px-4 py-2 rounded-2 input"></textarea>
+                        <div class="d-flex justify-content-between align-items-center mt-1">
+                            <p id="description-error" class="text-danger fs-6 mt-1 d-none"></p>
+                            <p id="char-count" class="fs-6" style="margin-left: auto; color: #90a1b9;">0/500</p>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="button" id="cancel-btn" class="fw-medium py-2 px-4 rounded-2">cancel</button>
+                        <button type="submit" id="submit-btn"
+                            class="fw-medium py-2 px-4 rounded-2 d-flex align-items-center justify-content-center gap-2 text-white">
+                            <i class="fa-solid fa-plus"></i>
+                            <span id="submit-btn-text">Add task</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <main class="py-5 px-4">
+            <div id="columns-container" class="mx-auto d-grid gap-4">
+                <div class="card p-4 rounded-4 flex-column d-flex" data-status="todo">
+                    <div class="gap-3 d-flex align-items-center mb-5">
+                        <div class="d-flex align-items-center justify-content-center rounded-3"
+                            style="width: 40px; height: 40px; background-color: #f9f3f4;">
+                            <i class="fa-solid fa-clipboard-list text-secondary"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <h2 class="fw-semibold text-black fs-6 m-0">To Do</h2>
+                            <p class="text-secondary m-0" style="font-size: 12px;">0 tasks</p>
+                        </div>
+                    </div>
+                    <div id="task-todo" class="d-flex flex-column gap-4 overflow-y-auto"
+                        style="flex: 1; margin-right: -4px; padding-right: 4px;">
+                        <div class="d-flex flex-column align-items-center justify-content-center text-secondary"
+                            style="padding-block: 48px;">
+                            <i class="fa-solid fa-folder-open fs-1 mb-3" style="opacity: 0.5;"></i>
+                            <p class="fs-6 m-0">No tasks yet</p>
+                            <p class="mt-1" style="font-size: 12px;">Click + to add one</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card p-4 rounded-4 flex-column d-flex" data-status="in-progress">
+                    <div class="gap-3 d-flex align-items-center mb-5">
+                        <div class="d-flex align-items-center justify-content-center rounded-3"
+                            style="width: 40px; height: 40px; background-color: #fffbeb;">
+                            <i class="fa-solid fa-spinner" style="color: #fe9a00;"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <h2 class="fw-semibold text-black fs-6 m-0">In Progress</h2>
+                            <p class="text-secondary m-0" style="font-size: 12px;">0 tasks</p>
+                        </div>
+                    </div>
+                    <div id="task-in-progress" class="d-flex flex-column gap-4 overflow-y-auto"
+                        style="flex: 1; margin-right: -4px; padding-right: 4px;">
+                        <div class="d-flex flex-column align-items-center justify-content-center text-secondary"
+                            style="padding-block: 48px;">
+                            <i class="fa-solid fa-folder-open fs-1 mb-3" style="opacity: 0.5;"></i>
+                            <p class="fs-6 m-0">No tasks yet</p>
+                            <p class="mt-1" style="font-size: 12px;">Click + to add one</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card p-4 rounded-4 flex-column d-flex" data-status="Completed">
+                    <div class="gap-3 d-flex align-items-center mb-5">
+                        <div class="d-flex align-items-center justify-content-center rounded-3"
+                            style="width: 40px; height: 40px; background-color: #ecfdf5;">
+                            <i class="fa-solid fa-circle-check" style="color: #00bc7d;"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <h2 class="fw-semibold text-black fs-6 m-0">Completed</h2>
+                            <p class="text-secondary m-0" style="font-size: 12px;">0 tasks</p>
+                        </div>
+                    </div>
+                    <div id="task-Completed" class="d-flex flex-column gap-4 overflow-y-auto"
+                        style="flex: 1; margin-right: -4px; padding-right: 4px;">
+                        <div class="d-flex flex-column align-items-center justify-content-center text-secondary"
+                            style="padding-block: 48px;">
+                            <i class="fa-solid fa-folder-open fs-1 mb-3" style="opacity: 0.5;"></i>
+                            <p class="fs-6 m-0">No tasks yet</p>
+                            <p class="mt-1" style="font-size: 12px;">Click + to add one</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer class="text-center py-4 mt-auto">
+            <p class="m-0 text-secondary fs-6 gap-2 d-flex align-items-center justify-content-center">
+                Made with
+                <i class="fa-solid fa-heart heart"></i>
+                by Route Academy
+            </p>
+        </footer>
+    </div>
+
+
+
+    <script src="dist/script10.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
